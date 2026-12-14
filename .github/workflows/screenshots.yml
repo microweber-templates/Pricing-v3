@@ -1,0 +1,176 @@
+name: Generate screenshots
+
+# Manually-triggered screenshot generation for THIS template repo. Checks out
+# the Microweber engine (filament-5) at the workspace ROOT (so `php artisan`
+# resolves), places this template under Templates/<Name>, runs the Dusk
+# screenshot pipeline, and commits the regenerated layout + main screenshots
+# back into this repo (resources/assets/). Uses the default GITHUB_TOKEN —
+# no cross-repo secret needed, since it writes to itself.
+
+on:
+  workflow_dispatch:
+    inputs:
+      engine_ref:
+        description: 'Microweber branch/tag to build the engine from'
+        required: false
+        default: 'filament-5'
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        php-versions: ['8.4']
+    steps:
+      # Engine at ROOT so artisan + composite actions resolve.
+      - name: Checkout Microweber engine
+        uses: actions/checkout@v4
+        with:
+          repository: microweber/microweber
+          ref: ${{ github.event.inputs.engine_ref || 'filament-5' }}
+
+      # This template repo into a side dir (keeps its own git for committing back).
+      - name: Checkout this template repo
+        uses: actions/checkout@v4
+        with:
+          path: .template-v3
+
+      - name: Resolve template name (repo name minus -v3)
+        id: tpl
+        run: |
+          REPO="${GITHUB_REPOSITORY##*/}"
+          echo "name=${REPO%-v3}" >> "$GITHUB_OUTPUT"
+
+      # The engine's shared setup-php composite action hardcodes
+      # /home/runner/work/microweber/microweber/.env.example. When this workflow
+      # runs from a template repo the workspace is named after THIS repo, so
+      # alias the hardcoded path to the real workspace instead of editing the
+      # shared engine action.
+      - name: Alias workspace for engine's hardcoded paths
+        run: |
+          sudo mkdir -p /home/runner/work/microweber
+          sudo ln -sfn "$GITHUB_WORKSPACE" /home/runner/work/microweber/microweber
+
+      - uses: ./.github/actions/setup-php
+        with:
+          php_version: ${{ matrix.php-versions }}
+
+      - name: Composer install (engine)
+        run: composer install --dev
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: ./package-lock.json
+      - name: npm build (engine)
+        run: |
+          npm install
+          npm run build
+
+      - name: Place this template + add its screenshot test
+        run: |
+          T='${{ steps.tpl.outputs.name }}'
+          rm -rf "Templates/$T"
+          rsync -a --exclude='.git' --exclude='.github' .template-v3/ "Templates/$T/"
+          mkdir -p "Templates/$T/Tests/Browser"
+          cat > "Templates/$T/Tests/Browser/ScreenshotLayoutsTest.php" <<PHP
+          <?php
+          namespace Templates\\${T}\\Tests\\Browser;
+          use Tests\\BrowserLegacy\\ModuleScreenshots\\DuskModuleScreenshots;
+          class ScreenshotLayoutsTest extends DuskModuleScreenshots
+          {
+              public \$template_name = '${T}';
+              // Only the main install/marketplace screenshot is per-template; the
+              // ~30min base layout/module screenshot loops write to engine/Base
+              // dirs (not this template's) and are shipped engine-wide instead,
+              // so no-op them here to keep each CI run fast.
+              public function it_creates_modules_screenshots(): void {}
+              public function it_creates_screenshots(): void {}
+          }
+          PHP
+
+      - name: Apache on :8000 (DocumentRoot = engine public)
+        run: |
+          sudo add-apt-repository -y ppa:ondrej/php
+          for i in 1 2 3; do sudo apt-get update -y && sudo apt-get install -y libapache2-mod-php${{ matrix.php-versions }} && break || sleep 10; done
+      - uses: thunder/apache-shiva-php-action@v1
+        with:
+          php-version: '8.4'
+          site-directory: ${{ github.workspace }}/public
+          http-port: 8000
+
+      - name: Matching chromedriver
+        run: php artisan dusk:chrome-driver --detect
+
+      - name: Install the Dusk sqlite DB with this template active
+        run: |
+          cp .env.dusk .env
+          mkdir -p storage
+          touch storage/database.sqlite
+          CACHE_STORE=array php artisan microweber:install \
+            --db-driver=sqlite --db-name=storage/database.sqlite --db-prefix= \
+            --email=admin@admin.com --username=admin --password=admin \
+            --default-content=default --template='${{ steps.tpl.outputs.name }}' --no-interaction
+          php artisan template:publish '${{ steps.tpl.outputs.name }}' || true
+          # Restore the template's FULL demo content (hero photos, sections) so
+          # the main screenshot shows the real design, not the bare starter page.
+          T='${{ steps.tpl.outputs.name }}' php artisan tinker --execute='$t=getenv("T");$i=new \MicroweberPackages\Install\TemplateInstaller();$i->setSelectedTemplate($t);$i->setInstallDefaultContent(true);$i->setLanguage("en");$i->setLogger(function($x){});$i->run();save_option("current_template",$t,"template");save_option("template",$t,"template");' || true
+          php artisan storage:link || true
+          php artisan cache:clear || true
+          php artisan template:publish '${{ steps.tpl.outputs.name }}' || true
+
+      - name: Trim phpunit.dusk.xml to the screenshot test
+        run: |
+          T='${{ steps.tpl.outputs.name }}'
+          cat > phpunit.dusk.xml <<XML
+          <?xml version="1.0" encoding="UTF-8"?>
+          <phpunit backupGlobals="false" beStrictAboutTestsThatDoNotTestAnything="false" colors="true" processIsolation="false" stopOnError="false" stopOnFailure="false" cacheDirectory=".phpunit.cache" backupStaticProperties="false">
+            <testsuites><testsuite name="Screenshots"><file>./Templates/${T}/Tests/Browser/ScreenshotLayoutsTest.php</file></testsuite></testsuites>
+          </phpunit>
+          XML
+
+      - name: Generate screenshots (headless; DuskTestCase uses --headless=new)
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          chmod -R 0755 vendor/laravel/dusk/bin/ || true
+          php artisan dusk
+
+      - name: Copy generated screenshots back into this repo
+        run: |
+          T='${{ steps.tpl.outputs.name }}'
+          mkdir -p .template-v3/resources/assets/img/screenshots
+          rsync -a "Templates/$T/resources/assets/img/screenshots/" .template-v3/resources/assets/img/screenshots/ 2>/dev/null || true
+          for f in screenshot.jpg screenshot_large.jpg; do
+            [ -f "Templates/$T/resources/assets/$f" ] && cp "Templates/$T/resources/assets/$f" ".template-v3/resources/assets/$f" || true
+          done
+
+      - name: Commit screenshots
+        run: |
+          cd .template-v3
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add resources/assets/img/screenshots resources/assets/screenshot.jpg resources/assets/screenshot_large.jpg 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(screenshots): regenerate layout + main screenshots"
+            git push
+          else
+            echo "No screenshot changes."
+          fi
+
+      - name: Upload screenshots artifact (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-attempt${{ github.run_attempt }}
+          path: .template-v3/resources/assets/img/screenshots
+          if-no-files-found: warn
+          retention-days: 14
