@@ -8,14 +8,21 @@
             "email": "info@microweber.com"
         }
     ],
-    "keywords": ["website", "cms", "template", "services", "business", "store"],
+    "keywords": [
+        "website",
+        "cms",
+        "template",
+        "services",
+        "business",
+        "store"
+    ],
     "extra": {
         "laravel": {
             "providers": [],
-            "aliases": {
-
-            }
-        }
+            "aliases": {}
+        },
+        "preview_url": "https://templates.microweber.com/pricing/public",
+        "target-dir": "Pricing"
     },
     "autoload": {
         "psr-4": {
@@ -29,8 +36,5 @@
             "Templates\\Pricing\\Tests\\": "tests/"
         }
     },
-    "extra": {
-        "preview_url": "https://templates.microweber.com/pricing/public"
-    },
-    "target-dir": "Pricing"
+    "license": "MIT"
 }
