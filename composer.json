@@ -1,0 +1,36 @@
+{
+    "name": "microweber-templates/pricing",
+    "description": "",
+    "type": "microweber-template",
+    "authors": [
+        {
+            "name": "Microweber",
+            "email": "info@microweber.com"
+        }
+    ],
+    "keywords": ["website", "cms", "template", "services", "business", "store"],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Templates\\Pricing\\": "",
+            "Templates\\Pricing\\Database\\Factories\\": "database/factories/",
+            "Templates\\Pricing\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Templates\\Pricing\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "preview_url": "https://templates.microweber.com/pricing/public"
+    },
+    "target-dir": "Pricing"
+}

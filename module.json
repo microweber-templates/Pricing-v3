@@ -1,0 +1,11 @@
+{
+    "name": "Pricing",
+    "alias": "pricing",
+    "description": "",
+    "keywords": [],
+    "priority": 100,
+    "providers": [
+        "Templates\\Pricing\\Providers\\PricingServiceProvider"
+    ],
+    "files": []
+}
