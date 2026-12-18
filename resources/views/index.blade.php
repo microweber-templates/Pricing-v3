@@ -17,7 +17,7 @@
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        padding: 8px 30px;
+        padding: 8px 54px 8px 30px;
         position: sticky;
         top: 0;
         z-index: 5;
@@ -27,6 +27,7 @@
     .pr-burger {
         width: 25px; height: 25px; padding: 0; border: 0; background: transparent;
         display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; cursor: pointer;
+        transform: translateX(-58px);
     }
     .pr-burger span { display: block; height: 2px; background: #fff; border-radius: 1px; }
     body.Pricing .navigation-holder a.pr-head-cta {
@@ -44,7 +45,7 @@
         font-weight: 400;
         text-decoration: none;
     }
-    .pr-hero { padding: 48px 0 8px; }
+    .pr-hero { padding: 120px 0 8px; }
     .pr-page h3.pr-title {
         color: rgb(255, 255, 255);
         font-size: 44px;
@@ -181,7 +182,7 @@
         gap: 0;
     }
     .pr-col { background: rgb(37, 37, 37); padding: 16px; text-align: center; border-radius: 10px 10px 0 0; }
-    .pr-page h3.pr-col-name { color: rgb(255, 255, 255); font-size: 22px; font-weight: 500; margin: 0 0 12px; text-align: center; }
+    .pr-page h3.pr-col-name { color: rgb(255, 255, 255); font-size: 16px; font-weight: 600; margin: 0 0 12px; text-align: center; }
     .pr-page a.pr-try {
         display: inline-flex;
         align-items: center;
@@ -212,6 +213,19 @@
         padding: 8px 16px;
         border-top: 1px solid rgb(48, 48, 48);
     }
+    .pr-compare-row .pr-yes, .pr-compare-row .pr-no { justify-content: center; }
+    .pr-compare-row .pr-yes::before, .pr-compare-row .pr-no::before {
+        content: "";
+        width: 19px;
+        height: 19px;
+        background: center / 19px 19px no-repeat;
+    }
+    .pr-compare-row .pr-yes::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5 13 l5 5 L20 7'/%3E%3C/svg%3E");
+    }
+    .pr-compare-row .pr-no::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23e07b7b' stroke-width='3' stroke-linecap='round' d='M6 6 l12 12 M18 6 L6 18'/%3E%3C/svg%3E");
+    }
     .pr-loved { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .pr-quote { background: rgb(37, 37, 37); border-radius: 10px; padding: 20px; }
     .pr-page p.pr-quote-t { color: rgb(200, 200, 200); font-size: 15px; margin: 0 0 12px; }
@@ -231,6 +245,14 @@
     .pr-page h5.pr-q-t { color: rgb(255, 255, 255); font-size: 24px; font-weight: 400; margin: 0; }
     .pr-page span.pr-plus { color: rgb(255, 255, 255); font-size: 24px; font-weight: 400; line-height: 1; }
     .pr-q-body { display: none; }
+    .pr-analysis-panel {
+        width: 1004px;
+        max-width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+        background: rgb(38, 38, 38);
+        padding: 48px;
+    }
     .pr-analysis-row {
         display: flex;
         align-items: center;
@@ -262,13 +284,23 @@
     }
     .pr-foot { padding: 36px 0 28px; }
     .pr-foot-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; list-style: none; margin: 0 0 28px; padding: 0; }
-    .pr-page .pr-foot-links a { color: rgb(255, 255, 255); font-size: 16px; text-decoration: none; }
+    .pr-page .pr-foot-links a {
+        color: rgb(255, 255, 255);
+        font-size: 16px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
+        height: 44px;
+        padding: 10px;
+    }
     .pr-foot-bottom { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 30px; }
     .pr-foot-end { text-align: right; }
     .pr-page small.pr-copy, .pr-page small.mw-powered-by { color: rgb(255, 255, 255); font-size: 14px; display: inline; }
     @media (max-width: 800px) {
         .pr-plans, #pr-month:checked ~ .pr-month-plans { grid-template-columns: 1fr; }
         .pr-loved, .pr-compare-head, .pr-compare-row { grid-template-columns: 1fr; }
+        .pr-hero { padding-top: 168px; }
         .pr-analysis-row { flex-direction: column; align-items: stretch; }
         .pr-page a.pr-wide { flex-basis: auto; width: 100%; }
         .pr-page h3.pr-title, .pr-page h3.pr-analysis-h { font-size: 23px; }
@@ -288,6 +320,7 @@
             padding: 0;
         }
         .pr-chain { justify-self: center; }
+        .pr-burger { transform: none; position: relative; top: 14px; left: -12px; }
         body.Pricing .navigation-holder a.pr-head-cta { display: none !important; }
         .pr-foot-bottom { grid-template-columns: 1fr; justify-items: center; }
         .pr-foot-end { text-align: center; }
@@ -439,14 +472,18 @@
                 </div>
             </div>
             <p class="pr-cat">Category</p>
-            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
-            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-no"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-yes"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
             <p class="pr-cat">Category</p>
-            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
-            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-yes"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-yes"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
             <p class="pr-cat">Category</p>
-            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
-            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-yes"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-yes"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-yes"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-yes"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-no"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
+            <div class="pr-compare-row"><div>...........</div><div class="pr-no"></div><div class="pr-yes"></div><div class="pr-yes"></div></div>
         </div>
     </section>
 
@@ -488,12 +525,14 @@
 
     <section class="pr-band" id="analysis">
         <div class="pr-wrap">
-            <div class="pr-analysis-row">
-                <div class="pr-analysis-copy">
-                    <h3 class="pr-analysis-h">Get Free Marketing Analysis</h3>
-                    <p class="pr-analysis-p">Amet minim mallit non desnit Lorem Ipsum ast sit aliqua dolor do amet sit velit lorem ipsum velit</p>
+            <div class="pr-analysis-panel">
+                <div class="pr-analysis-row">
+                    <div class="pr-analysis-copy">
+                        <h3 class="pr-analysis-h">Get Free Marketing Analysis</h3>
+                        <p class="pr-analysis-p">Amet minim mallit non desnit Lorem Ipsum ast sit aliqua dolor do amet sit velit lorem ipsum velit</p>
+                    </div>
+                    <a class="pr-wide" href="#analysis">Contact</a>
                 </div>
-                <a class="pr-wide" href="#analysis">Contact</a>
             </div>
         </div>
     </section>
