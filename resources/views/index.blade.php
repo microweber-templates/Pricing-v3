@@ -1,57 +1,297 @@
 @extends('templates.base::layouts.master')
 
 @section('head')
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <style>
-    body.Pricing .navigation-holder,
-    body.Pricing .footer-background { display: none !important; }
-    .pr-page { font-family: Manrope, sans-serif; background: #0d0f14; color: #f4f6fb; }
-    .pr-page h1, .pr-page h2, .pr-page h3, .pr-page p, .pr-page a, .pr-page label { color: #f4f6fb; }
-    .pr-page a { text-decoration: none; }
-    .pr-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    .pr-header { background: #07080c; display: flex; align-items: center; gap: 18px; padding: 14px 28px; flex-wrap: wrap; }
-    .pr-page a.pr-mark { color: #fff; font-weight: 800; font-size: 22px; display: inline-flex; align-items: center; gap: 10px; }
-    .pr-hex { width: 28px; height: 32px; background: #7c5cff; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: inline-block; }
-    .pr-burger { width: 42px; height: 42px; border: 1px solid #2a2e3a; border-radius: 10px; display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; padding: 0 10px; cursor: pointer; }
-    .pr-burger span { display: block; height: 2px; background: #fff; }
-    .pr-nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
-    .pr-nav { display: flex; gap: 18px; flex-wrap: wrap; margin-right: auto; }
-    .pr-page .pr-header a { color: #f4f6fb; font-weight: 600; }
-    .pr-page a.pr-cta { color: #111; background: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 800; }
-    .pr-hero { padding: 64px 0 20px; }
-    .pr-page .pr-hero h1 { font-size: 48px; margin: 0; max-width: 740px; }
-    .pr-switch { display: flex; gap: 10px; align-items: center; margin: 28px 0; }
+    body.Pricing { background: rgb(26, 26, 26); }
+    body.Pricing .main.mw-main { background: rgb(26, 26, 26); padding: 0; margin: 0; max-width: none; }
+    .pr-page { font-family: Jost, sans-serif; background: rgb(26, 26, 26); color: #fff; overflow-x: hidden; }
+    .pr-page h3, .pr-page h4, .pr-page h5, .pr-page p, .pr-page a, .pr-page li, .pr-page small, .pr-page label, .pr-page span { font-family: Jost, sans-serif; }
+    .pr-wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .navigation-holder { display: block; background: transparent; }
+    .pr-bar {
+        margin: 48px;
+        background: rgb(74, 74, 74);
+        border-radius: 10px;
+        min-height: 80px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 8px 30px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+    }
+    .pr-chain { justify-self: start; width: 41px; height: 38px; display: inline-flex; }
+    .pr-chain svg { width: 41px; height: 38px; display: block; }
+    .pr-burger {
+        width: 25px; height: 25px; padding: 0; border: 0; background: transparent;
+        display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; cursor: pointer;
+    }
+    .pr-burger span { display: block; height: 2px; background: #fff; border-radius: 1px; }
+    body.Pricing .navigation-holder a.pr-head-cta {
+        justify-self: end;
+        color: rgb(0, 0, 0) !important;
+        background: rgb(255, 255, 255);
+        border: 2px solid rgb(255, 255, 255);
+        border-radius: 10px;
+        min-width: 157px;
+        min-height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 400;
+        text-decoration: none;
+    }
+    .pr-hero { padding: 48px 0 8px; }
+    .pr-page h3.pr-title {
+        color: rgb(255, 255, 255);
+        font-size: 44px;
+        font-weight: 400;
+        text-align: center;
+        margin: 0 0 8px;
+        line-height: 1.5;
+    }
+    .pr-page #faq h3.pr-title { font-weight: 700; }
+    .pr-page h4.pr-dots {
+        color: rgb(255, 255, 255);
+        font-size: 32px;
+        font-weight: 400;
+        text-align: center;
+        margin: 0 0 8px;
+        line-height: 1.5;
+    }
+    .pr-switch { display: flex; justify-content: center; align-items: center; gap: 0; margin: 28px 0 12px; }
     #pr-year, #pr-month { position: absolute; opacity: 0; pointer-events: none; }
-    .pr-page .pr-switch label { border: 1px solid #2a2e3a; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-    #pr-year:checked ~ .pr-hero label[for="pr-year"],
-    #pr-month:checked ~ .pr-hero label[for="pr-month"] { background: #7c5cff; color: #fff; }
-    .pr-save { color: #b9a8ff; font-weight: 700; }
-    .pr-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 48px; }
+    .pr-page label.pr-year, .pr-page label.pr-month {
+        border-radius: 800px;
+        padding: 8px 20px;
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 14.4px;
+        border: 0;
+        background: transparent;
+        color: rgb(160, 160, 160);
+        font-weight: 400;
+    }
+    #pr-year:checked ~ .pr-hero label.pr-year {
+        background: rgb(255, 255, 255);
+        color: rgb(18, 18, 18);
+        font-weight: 700;
+    }
+    #pr-month:checked ~ .pr-hero label.pr-month {
+        background: rgb(255, 255, 255);
+        color: rgb(18, 18, 18);
+        font-weight: 700;
+    }
+    .pr-page span.pr-save {
+        color: rgb(255, 255, 255);
+        background: rgb(92, 184, 92);
+        border-radius: 800px;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 1px 6px;
+        line-height: 1.4;
+    }
+    .pr-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: end; padding: 36px 0 56px; }
     .pr-month-plans { display: none; }
     #pr-month:checked ~ .pr-year-plans { display: none; }
     #pr-month:checked ~ .pr-month-plans { display: grid; }
-    .pr-card { background: #171a21; border: 1px solid #2a2e3a; border-radius: 22px; padding: 24px; }
-    .pr-card.pop { border-color: #7c5cff; }
-    .pr-page .pr-card h2 { margin: 0 0 8px; font-size: 28px; }
-    .pr-page .pr-card .pr-price { color: #fff; font-size: 36px; font-weight: 800; margin: 0 0 8px; }
-    .pr-page .pr-card p { margin: 0 0 8px; }
-    .pr-page a.pr-buy { color: #111; background: #fff; border-radius: 999px; display: inline-block; padding: 10px 16px; font-weight: 800; margin: 8px 0 14px; }
-    .pr-page .pop a.pr-buy { color: #fff; background: #7c5cff; }
-    .pr-badge { color: #fff; background: #7c5cff; border-radius: 999px; display: inline-block; padding: 4px 10px; font-size: 13px; font-weight: 700; }
-    .pr-trusted, .pr-faq, .pr-analysis { padding: 28px 0 56px; }
-    .pr-logos { display: flex; flex-wrap: wrap; gap: 16px; }
-    .pr-logos img { width: 74px; height: 74px; border-radius: 50%; object-fit: contain; background: #fff; padding: 12px; }
-    .pr-ask { border-bottom: 1px solid #2a2e3a; padding: 14px 0; }
-    .pr-page .pr-ask h3 { margin: 0 0 6px; }
-    .pr-analysis { background: #171a21; }
-    .pr-page .pr-analysis h2 { margin-top: 0; }
-    .pr-footer { padding: 24px; text-align: center; }
-    .pr-page .pr-footer p { color: #c8cdd8; margin: 0; }
+    .pr-card {
+        background: rgb(37, 37, 37);
+        border: 1px solid rgb(37, 37, 37);
+        border-radius: 10px;
+        padding: 24px;
+        position: relative;
+    }
+    .pr-card.pop { border-color: rgb(74, 74, 74); padding-top: 28px; min-height: 430px; }
+    .pr-page span.pr-chip {
+        position: absolute;
+        top: 0;
+        right: 22px;
+        transform: translateY(-50%);
+        color: rgb(0, 0, 0);
+        background: rgb(255, 255, 255);
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 2px 8px;
+        line-height: 1.4;
+    }
+    .pr-page h5.pr-name {
+        color: rgb(224, 224, 224);
+        font-size: 16px;
+        font-weight: 500;
+        text-align: left;
+        margin: 0 0 8px;
+    }
+    .pr-page p.pr-price {
+        color: rgb(255, 255, 255);
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin: 0 0 16px;
+    }
+    .pr-page a.pr-buy {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        color: rgb(26, 26, 26);
+        background: rgb(255, 255, 255);
+        border: 2px solid rgb(255, 255, 255);
+        border-radius: 10px;
+        min-height: 50px;
+        line-height: 46px;
+        font-size: 16px;
+        font-weight: 400;
+        text-decoration: none;
+        margin: 0 0 16px;
+    }
+    .pr-feats { list-style: none; margin: 0; padding: 0; }
+    .pr-page li.pr-feat { color: rgb(160, 160, 160); font-size: 14.4px; line-height: 1.5; margin: 0 0 4px; }
+    .pr-page li.pr-plus { color: rgb(208, 208, 208); font-size: 14.4px; font-weight: 500; margin: 0 0 6px; }
+    .pr-band { padding: 36px 0 48px; }
+    .pr-page h4.pr-center {
+        color: rgb(255, 255, 255);
+        font-size: 32px;
+        font-weight: 400;
+        text-align: center;
+        margin: 0 0 28px;
+    }
+    .pr-circles { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+    .pr-circles i {
+        width: 60px; height: 60px; border-radius: 50%; background: rgb(255, 255, 255); display: block;
+    }
+    .pr-page h5.pr-compare-h {
+        color: rgb(248, 249, 250);
+        font-size: 24px;
+        font-weight: 600;
+        text-align: left;
+        margin: 0;
+        padding: 16px 8px;
+    }
+    .pr-compare-head, .pr-compare-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+    }
+    .pr-col { background: rgb(37, 37, 37); padding: 16px; text-align: center; border-radius: 10px 10px 0 0; }
+    .pr-page h3.pr-col-name { color: rgb(255, 255, 255); font-size: 22px; font-weight: 500; margin: 0 0 12px; text-align: center; }
+    .pr-page a.pr-try {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 180px;
+        min-height: 50px;
+        padding: 0 16px;
+        color: rgb(26, 26, 26);
+        background: rgb(255, 255, 255);
+        border: 2px solid rgb(255, 255, 255);
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 16px;
+    }
+    .pr-page p.pr-cat {
+        color: rgb(255, 255, 255);
+        font-size: 16px;
+        font-weight: 600;
+        margin: 18px 0 8px;
+        padding-left: 8px;
+    }
+    .pr-compare-row div {
+        color: rgb(160, 160, 160);
+        background: rgb(32, 32, 32);
+        min-height: 55px;
+        display: flex;
+        align-items: center;
+        padding: 8px 16px;
+        border-top: 1px solid rgb(48, 48, 48);
+    }
+    .pr-loved { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .pr-quote { background: rgb(37, 37, 37); border-radius: 10px; padding: 20px; }
+    .pr-page p.pr-quote-t { color: rgb(200, 200, 200); font-size: 15px; margin: 0 0 12px; }
+    .pr-page h5.pr-who { color: rgb(255, 255, 255); font-size: 18px; font-weight: 600; margin: 0; }
+    .pr-page p.pr-role { color: rgb(160, 160, 160); font-size: 14px; margin: 4px 0 0; }
+    .pr-faq-list { max-width: 743px; margin: 0 auto; }
+    .pr-q {
+        background: rgb(38, 38, 38);
+        border-radius: 6px;
+        min-height: 77px;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+    }
+    .pr-page h5.pr-q-t { color: rgb(255, 255, 255); font-size: 24px; font-weight: 400; margin: 0; }
+    .pr-page span.pr-plus { color: rgb(255, 255, 255); font-size: 24px; font-weight: 400; line-height: 1; }
+    .pr-q-body { display: none; }
+    .pr-analysis-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+    .pr-analysis-copy { max-width: 581px; }
+    .pr-page h3.pr-analysis-h {
+        color: rgb(255, 255, 255);
+        font-size: 44px;
+        font-weight: 400;
+        text-align: left;
+        margin: 0 0 8px;
+        line-height: 1.5;
+    }
+    .pr-page p.pr-analysis-p { color: rgb(255, 255, 255); font-size: 16px; margin: 0; text-align: left; }
+    .pr-page a.pr-wide {
+        flex: 0 0 279px;
+        min-height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: rgb(26, 26, 26);
+        background: rgb(255, 255, 255);
+        border: 2px solid rgb(255, 255, 255);
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 16px;
+    }
+    .pr-foot { padding: 36px 0 28px; }
+    .pr-foot-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; list-style: none; margin: 0 0 28px; padding: 0; }
+    .pr-page .pr-foot-links a { color: rgb(255, 255, 255); font-size: 16px; text-decoration: none; }
+    .pr-foot-bottom { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 30px; }
+    .pr-foot-end { text-align: right; }
+    .pr-page small.pr-copy, .pr-page small.mw-powered-by { color: rgb(255, 255, 255); font-size: 14px; display: inline; }
     @media (max-width: 800px) {
-        .pr-nav { display: none; width: 100%; }
-        .pr-nav-toggle:checked ~ .pr-nav { display: flex; flex-direction: column; }
         .pr-plans, #pr-month:checked ~ .pr-month-plans { grid-template-columns: 1fr; }
-        .pr-page .pr-hero h1 { font-size: 34px; }
+        .pr-loved, .pr-compare-head, .pr-compare-row { grid-template-columns: 1fr; }
+        .pr-analysis-row { flex-direction: column; align-items: stretch; }
+        .pr-page a.pr-wide { flex-basis: auto; width: 100%; }
+        .pr-page h3.pr-title, .pr-page h3.pr-analysis-h { font-size: 23px; }
+        .pr-page h4.pr-dots, .pr-page h4.pr-center { font-size: 22px; }
+        .pr-page h5.pr-compare-h { font-size: 20px; }
+        .pr-col { border-radius: 10px; margin-bottom: 12px; }
+    }
+    @media (max-width: 576px) {
+        .pr-bar {
+            margin: 48px 48px 0;
+            min-height: 113px;
+            height: 113px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+            padding: 0;
+        }
+        .pr-chain { justify-self: center; }
+        body.Pricing .navigation-holder a.pr-head-cta { display: none !important; }
+        .pr-foot-bottom { grid-template-columns: 1fr; justify-items: center; }
+        .pr-foot-end { text-align: center; }
+        .pr-wrap { padding: 0 12px; }
     }
 </style>
 @endsection
@@ -60,130 +300,216 @@
 <div class="pr-page">
     <input id="pr-year" type="radio" name="pr-bill" checked>
     <input id="pr-month" type="radio" name="pr-bill">
-    <header class="pr-header">
-        <a class="pr-mark" href="{{ site_url() }}"><span class="pr-hex" aria-hidden="true"></span>Pricing</a>
-        <input class="pr-nav-toggle" id="pr-nav-toggle" type="checkbox">
-        <label class="pr-burger" for="pr-nav-toggle" aria-label="Menu"><span></span><span></span><span></span></label>
-        <nav class="pr-nav" aria-label="Primary">
-            <a href="{{ site_url() }}">Home</a>
-            <a href="#plans">Services</a>
-            <a href="#plans">How it works</a>
-            <a href="#trusted">Testimonials</a>
-            <a href="#plans">Pricing</a>
-            <a href="#faq">FAQ</a>
-        </nav>
-        <a class="pr-cta" href="#analysis">Contact</a>
-    </header>
+
+    <div class="navigation-holder">
+        <section class="pr-bar header-background" id="mw-header-background">
+            <a class="pr-chain" href="{{ site_url() }}" aria-label="Home">
+                <svg viewBox="0 0 41 38" aria-hidden="true">
+                    <g fill="none" stroke="#ffffff" stroke-width="3">
+                        <rect x="2" y="8" width="20" height="14" rx="7"></rect>
+                        <rect x="18" y="16" width="20" height="14" rx="7"></rect>
+                    </g>
+                </svg>
+            </a>
+            <button class="pr-burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+            <a class="pr-head-cta" href="#analysis">CTA</a>
+        </section>
+    </div>
 
     <section class="pr-hero" id="plans">
         <div class="pr-wrap">
-            <h1>Pricing - Why to buy/How it helps</h1>
+            <h3 class="pr-title">Pricing - Why to buy/How it helps</h3>
+            <h4 class="pr-dots">.................................</h4>
+            <h4 class="pr-dots">....................</h4>
             <div class="pr-switch">
-                <label for="pr-year">Bill yearly</label>
-                <span class="pr-save">Save 30%</span>
-                <label for="pr-month">Monthly</label>
+                <label class="pr-year" for="pr-year">Bill yearly <span class="pr-save">Save 30%</span></label>
+                <label class="pr-month" for="pr-month">Monthly</label>
             </div>
         </div>
     </section>
 
     <div class="pr-wrap pr-plans pr-year-plans">
         <article class="pr-card">
-            <h2>Starter</h2>
+            <h5 class="pr-name">Starter</h5>
             <p class="pr-price">$960/year</p>
             <a class="pr-buy" href="#analysis">CTA Yearly</a>
-            <p>Yearly Feature 1</p>
-            <p>Yearly Feature 2</p>
-            <p>Yearly Feature 3</p>
-            <p>Yearly Feature 4</p>
-            <p>Yearly Feature 5</p>
+            <ul class="pr-feats">
+                <li class="pr-feat">Yearly Feature 1</li>
+                <li class="pr-feat">Yearly Feature 2</li>
+                <li class="pr-feat">Yearly Feature 3</li>
+                <li class="pr-feat">Yearly Feature 4</li>
+                <li class="pr-feat">Yearly Feature 5</li>
+            </ul>
         </article>
         <article class="pr-card pop">
-            <span class="pr-badge">Most Popular</span>
-            <h2>Pro</h2>
+            <span class="pr-chip">Most Popular</span>
+            <h5 class="pr-name">Pro</h5>
             <p class="pr-price">$1920/year</p>
             <a class="pr-buy" href="#analysis">CTA Yearly</a>
-            <p>Everything in Starter yearly plus:</p>
-            <p>Yearly Feature 1</p>
-            <p>Yearly Feature 2</p>
-            <p>Yearly Feature 3</p>
-            <p>Yearly Feature 4</p>
+            <ul class="pr-feats">
+                <li class="pr-plus">Everything in Starter yearly plus:</li>
+                <li class="pr-feat">Yearly Feature 1</li>
+                <li class="pr-feat">Yearly Feature 2</li>
+                <li class="pr-feat">Yearly Feature 3</li>
+                <li class="pr-feat">Yearly Feature 4</li>
+                <li class="pr-feat">Yearly Feature 5</li>
+            </ul>
         </article>
         <article class="pr-card">
-            <h2>Advanced</h2>
+            <h5 class="pr-name">Advanced</h5>
             <p class="pr-price">$2880/year</p>
             <a class="pr-buy" href="#analysis">CTA Yearly</a>
-            <p>Everything in Pro yearly plus:</p>
-            <p>Yearly Feature 1</p>
-            <p>Yearly Feature 2</p>
-            <p>Yearly Feature 3</p>
-            <p>Yearly Feature 4</p>
+            <ul class="pr-feats">
+                <li class="pr-plus">Everything in Pro yearly plus:</li>
+                <li class="pr-feat">Yearly Feature 1</li>
+                <li class="pr-feat">Yearly Feature 2</li>
+                <li class="pr-feat">Yearly Feature 3</li>
+                <li class="pr-feat">Yearly Feature 4</li>
+                <li class="pr-feat">Yearly Feature 5</li>
+            </ul>
         </article>
     </div>
 
     <div class="pr-wrap pr-plans pr-month-plans">
         <article class="pr-card">
-            <h2>Starter</h2>
+            <h5 class="pr-name">Starter</h5>
             <p class="pr-price">$100/month</p>
             <a class="pr-buy" href="#analysis">CTA Monthly</a>
-            <p>Monthly Feature 1</p>
-            <p>Monthly Feature 2</p>
-            <p>Monthly Feature 3</p>
-            <p>Monthly Feature 4</p>
-            <p>Monthly Feature 5</p>
+            <ul class="pr-feats">
+                <li class="pr-feat">Monthly Feature 1</li>
+                <li class="pr-feat">Monthly Feature 2</li>
+                <li class="pr-feat">Monthly Feature 3</li>
+                <li class="pr-feat">Monthly Feature 4</li>
+                <li class="pr-feat">Monthly Feature 5</li>
+            </ul>
         </article>
         <article class="pr-card pop">
-            <span class="pr-badge">Most Popular</span>
-            <h2>Pro</h2>
+            <span class="pr-chip">Most Popular</span>
+            <h5 class="pr-name">Pro</h5>
             <p class="pr-price">$200/month</p>
             <a class="pr-buy" href="#analysis">CTA Monthly</a>
-            <p>Everything in Starter monthly plus:</p>
+            <ul class="pr-feats">
+                <li class="pr-plus">Everything in Starter monthly plus:</li>
+                <li class="pr-feat">Monthly Feature 1</li>
+                <li class="pr-feat">Monthly Feature 2</li>
+                <li class="pr-feat">Monthly Feature 3</li>
+                <li class="pr-feat">Monthly Feature 4</li>
+                <li class="pr-feat">Monthly Feature 5</li>
+            </ul>
         </article>
         <article class="pr-card">
-            <h2>Advanced</h2>
+            <h5 class="pr-name">Advanced</h5>
             <p class="pr-price">$300/month</p>
             <a class="pr-buy" href="#analysis">CTA Monthly</a>
-            <p>Everything in Pro monthly plus:</p>
+            <ul class="pr-feats">
+                <li class="pr-plus">Everything in Pro monthly plus:</li>
+                <li class="pr-feat">Monthly Feature 1</li>
+                <li class="pr-feat">Monthly Feature 2</li>
+                <li class="pr-feat">Monthly Feature 3</li>
+                <li class="pr-feat">Monthly Feature 4</li>
+                <li class="pr-feat">Monthly Feature 5</li>
+            </ul>
         </article>
     </div>
 
-    <section class="pr-trusted" id="trusted">
+    <section class="pr-band" id="trusted">
         <div class="pr-wrap">
-            <h2>Trusted by employees at:</h2>
-            <div class="pr-logos">
-                <img src="{{ template_asset('img/layouts/logo_google.png') }}" alt="Google">
-                <img src="{{ template_asset('img/layouts/logo_amazon.png') }}" alt="Amazon">
-                <img src="{{ template_asset('img/layouts/logo_facebook.png') }}" alt="Facebook">
-                <img src="{{ template_asset('img/layouts/logo_linkedin.png') }}" alt="LinkedIn">
-                <img src="{{ template_asset('img/layouts/logo_logitech.png') }}" alt="Logitech">
-                <img src="{{ template_asset('img/layouts/logo_philips.png') }}" alt="Philips">
+            <h4 class="pr-center">Trusted by employees at:</h4>
+            <div class="pr-circles" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
         </div>
     </section>
 
-    <section class="pr-faq" id="faq">
+    <section class="pr-band" id="compare">
         <div class="pr-wrap">
-            <h2>Friquently asked Questions</h2>
-            <div class="pr-ask">
-                <h3>Question 1</h3>
-                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+            <div class="pr-compare-head">
+                <div><h5 class="pr-compare-h">Compare our plans</h5></div>
+                <div class="pr-col">
+                    <h3 class="pr-col-name">Startup</h3>
+                    <a class="pr-try" href="#analysis">Try for Free</a>
+                </div>
+                <div class="pr-col">
+                    <h3 class="pr-col-name">Business</h3>
+                    <a class="pr-try" href="#analysis">Try for Free</a>
+                </div>
+                <div class="pr-col">
+                    <h3 class="pr-col-name">Custom</h3>
+                    <a class="pr-try" href="#analysis">Contact Us</a>
+                </div>
             </div>
-            <div class="pr-ask"><h3>Question 2</h3></div>
-            <div class="pr-ask"><h3>Question 3</h3></div>
-            <div class="pr-ask"><h3>Question 4</h3></div>
+            <p class="pr-cat">Category</p>
+            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
+            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
+            <p class="pr-cat">Category</p>
+            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
+            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
+            <p class="pr-cat">Category</p>
+            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
+            <div class="pr-compare-row"><div>...........</div><div>...........</div><div>...........</div><div>...........</div></div>
         </div>
     </section>
 
-    <section class="pr-analysis" id="analysis">
+    <section class="pr-band" id="loved">
         <div class="pr-wrap">
-            <h2>Get Free Marketing Analysis</h2>
-            <p>Amet minim mallit non desnit Lorem Ipsum ast sit aliqua dolor do amet sit velit lorem ipsum velit</p>
-            <a class="pr-cta" href="#analysis">Contact</a>
+            <h4 class="pr-center">Loved by people worldwide</h4>
+            <div class="pr-loved">
+                <article class="pr-quote">
+                    <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
+                    <h5 class="pr-who">Hattie Nelson</h5>
+                    <p class="pr-role">Example Inc. Game Designer</p>
+                </article>
+                <article class="pr-quote">
+                    <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
+                    <h5 class="pr-who">John Doe</h5>
+                    <p class="pr-role">Example Inc. Social Media Ninja</p>
+                </article>
+                <article class="pr-quote">
+                    <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
+                    <h5 class="pr-who">Mark Brown</h5>
+                    <p class="pr-role">Example Inc. Social Media Ninja</p>
+                </article>
+            </div>
         </div>
     </section>
 
-    <footer class="pr-footer">
-        <p>&copy; {{ date('Y') }} Pricing. All Rights Reserved.</p>
-    </footer>
+    <section class="pr-band" id="faq">
+        <div class="pr-wrap">
+            <h3 class="pr-title">Friquently asked Questions</h3>
+            <div class="pr-faq-list">
+                <div class="pr-q"><h5 class="pr-q-t">Question 1</h5><span class="pr-plus">+</span></div>
+                <div class="pr-q-body"><p class="pr-quote-t">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p></div>
+                <div class="pr-q"><h5 class="pr-q-t">Question 2</h5><span class="pr-plus">+</span></div>
+                <div class="pr-q"><h5 class="pr-q-t">Question 3</h5><span class="pr-plus">+</span></div>
+                <div class="pr-q"><h5 class="pr-q-t">Question 4</h5><span class="pr-plus">+</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pr-band" id="analysis">
+        <div class="pr-wrap">
+            <div class="pr-analysis-row">
+                <div class="pr-analysis-copy">
+                    <h3 class="pr-analysis-h">Get Free Marketing Analysis</h3>
+                    <p class="pr-analysis-p">Amet minim mallit non desnit Lorem Ipsum ast sit aliqua dolor do amet sit velit lorem ipsum velit</p>
+                </div>
+                <a class="pr-wide" href="#analysis">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="pr-foot footer-background" id="footer-layout">
+        <ul class="pr-foot-links">
+            <li><a href="#plans">Services</a></li>
+            <li><a href="#plans">How it works</a></li>
+            <li><a href="#loved">Testimonials</a></li>
+            <li><a href="#plans">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="pr-foot-bottom">
+            <div><small class="pr-copy">&copy; All Rights Reserved.</small></div>
+            <div class="pr-foot-end"><small class="mw-powered-by">Create a website with Microweber</small></div>
+        </div>
+    </section>
 </div>
 @endsection
-
