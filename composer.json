@@ -21,7 +21,7 @@
             "providers": [],
             "aliases": {}
         },
-        "preview_url": "https://templates.microweber.com/pricing/public",
+        "preview_url": "https://pricing.sites.microweber.page",
         "target-dir": "Pricing"
     },
     "autoload": {
