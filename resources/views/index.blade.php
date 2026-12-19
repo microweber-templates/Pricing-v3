@@ -226,8 +226,9 @@
     .pr-compare-row .pr-no::before {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23e07b7b' stroke-width='3' stroke-linecap='round' d='M6 6 l12 12 M18 6 L6 18'/%3E%3C/svg%3E");
     }
-    .pr-loved { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .pr-quote { background: rgb(37, 37, 37); border-radius: 10px; padding: 20px; }
+    .pr-loved { display: flex; gap: 18px; overflow: hidden; }
+    .pr-quote { flex: 0 0 317px; background: rgb(37, 37, 37); border-radius: 10px; padding: 20px; text-align: center; }
+    .pr-face { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 16px; }
     .pr-page p.pr-quote-t { color: rgb(200, 200, 200); font-size: 15px; margin: 0 0 12px; }
     .pr-page h5.pr-who { color: rgb(255, 255, 255); font-size: 18px; font-weight: 600; margin: 0; }
     .pr-page p.pr-role { color: rgb(160, 160, 160); font-size: 14px; margin: 4px 0 0; }
@@ -299,7 +300,8 @@
     .pr-page small.pr-copy, .pr-page small.mw-powered-by { color: rgb(255, 255, 255); font-size: 14px; display: inline; }
     @media (max-width: 800px) {
         .pr-plans, #pr-month:checked ~ .pr-month-plans { grid-template-columns: 1fr; }
-        .pr-loved, .pr-compare-head, .pr-compare-row { grid-template-columns: 1fr; }
+        .pr-compare-head, .pr-compare-row { grid-template-columns: 1fr; }
+        .pr-quote { flex-basis: 100%; }
         .pr-hero { padding-top: 168px; }
         .pr-analysis-row { flex-direction: column; align-items: stretch; }
         .pr-page a.pr-wide { flex-basis: auto; width: 100%; }
@@ -492,19 +494,32 @@
             <h4 class="pr-center">Loved by people worldwide</h4>
             <div class="pr-loved">
                 <article class="pr-quote">
+                    <img class="pr-face" src="{{ template_asset('resources/assets/img/loved/wilma.webp') }}" alt="Wilma Hover" width="80" height="80">
+                    <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
+                    <h5 class="pr-who">Wilma Hover</h5>
+                    <p class="pr-role">Example Inc.</p>
+                    <p class="pr-role">Creator</p>
+                </article>
+                <article class="pr-quote">
+                    <img class="pr-face" src="{{ template_asset('resources/assets/img/loved/hattie.webp') }}" alt="Hattie Nelson" width="80" height="80">
                     <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
                     <h5 class="pr-who">Hattie Nelson</h5>
-                    <p class="pr-role">Example Inc. Game Designer</p>
+                    <p class="pr-role">Example Inc.</p>
+                    <p class="pr-role">Game Designer</p>
                 </article>
                 <article class="pr-quote">
+                    <img class="pr-face" src="{{ template_asset('resources/assets/img/loved/john.webp') }}" alt="John Doe" width="80" height="80">
                     <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
                     <h5 class="pr-who">John Doe</h5>
-                    <p class="pr-role">Example Inc. Social Media Ninja</p>
+                    <p class="pr-role">Example Inc.</p>
+                    <p class="pr-role">Social Media Ninja</p>
                 </article>
                 <article class="pr-quote">
+                    <img class="pr-face" src="{{ template_asset('resources/assets/img/loved/mark.webp') }}" alt="Mark Brown" width="80" height="80">
                     <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
                     <h5 class="pr-who">Mark Brown</h5>
-                    <p class="pr-role">Example Inc. Social Media Ninja</p>
+                    <p class="pr-role">Example Inc.</p>
+                    <p class="pr-role">Social Media Ninja</p>
                 </article>
             </div>
         </div>
