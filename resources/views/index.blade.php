@@ -332,6 +332,7 @@
 @endsection
 
 @section('content')
+<div class="edit" rel="content" field="content">
 <div class="pr-page">
     <input id="pr-year" type="radio" name="pr-bill" checked>
     <input id="pr-month" type="radio" name="pr-bill">
@@ -494,28 +495,28 @@
             <h4 class="pr-center">Loved by people worldwide</h4>
             <div class="pr-loved">
                 <article class="pr-quote">
-                    <img class="pr-face" src="{{ template_asset('resources/assets/img/loved/wilma.webp') }}" alt="Wilma Hover" width="80" height="80">
+                    <img class="pr-face" src="{{ template_asset('img/loved/wilma.webp') }}" alt="Wilma Hover" width="80" height="80">
                     <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
                     <h5 class="pr-who">Wilma Hover</h5>
                     <p class="pr-role">Example Inc.</p>
                     <p class="pr-role">Creator</p>
                 </article>
                 <article class="pr-quote">
-                    <img class="pr-face" src="{{ template_asset('resources/assets/img/loved/hattie.webp') }}" alt="Hattie Nelson" width="80" height="80">
+                    <img class="pr-face" src="{{ template_asset('img/loved/hattie.webp') }}" alt="Hattie Nelson" width="80" height="80">
                     <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
                     <h5 class="pr-who">Hattie Nelson</h5>
                     <p class="pr-role">Example Inc.</p>
                     <p class="pr-role">Game Designer</p>
                 </article>
                 <article class="pr-quote">
-                    <img class="pr-face" src="{{ template_asset('resources/assets/img/loved/john.webp') }}" alt="John Doe" width="80" height="80">
+                    <img class="pr-face" src="{{ template_asset('img/loved/john.webp') }}" alt="John Doe" width="80" height="80">
                     <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
                     <h5 class="pr-who">John Doe</h5>
                     <p class="pr-role">Example Inc.</p>
                     <p class="pr-role">Social Media Ninja</p>
                 </article>
                 <article class="pr-quote">
-                    <img class="pr-face" src="{{ template_asset('resources/assets/img/loved/mark.webp') }}" alt="Mark Brown" width="80" height="80">
+                    <img class="pr-face" src="{{ template_asset('img/loved/mark.webp') }}" alt="Mark Brown" width="80" height="80">
                     <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
                     <h5 class="pr-who">Mark Brown</h5>
                     <p class="pr-role">Example Inc.</p>
@@ -565,5 +566,6 @@
             <div class="pr-foot-end"><small class="mw-powered-by">Create a website with Microweber</small></div>
         </div>
     </section>
+</div>
 </div>
 @endsection
