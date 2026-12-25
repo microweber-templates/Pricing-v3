@@ -495,32 +495,32 @@
             <h4 class="pr-center">Loved by people worldwide</h4>
             <div class="pr-loved">
                 <article class="pr-quote">
-                    <img class="pr-face" src="{{ template_asset('img/loved/wilma.webp') }}" alt="Wilma Hover" width="80" height="80">
-                    <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
-                    <h5 class="pr-who">Wilma Hover</h5>
-                    <p class="pr-role">Example Inc.</p>
-                    <p class="pr-role">Creator</p>
+                    <img class="pr-face" src="{{ template_asset('img/loved/wilma.webp') }}" alt="Laura Bennett" width="80" height="80">
+                    <p class="pr-quote-t">We switched plans twice as the team grew and it took one click each time. Pricing is clear and there has never been a surprise on the invoice.</p>
+                    <h5 class="pr-who">Laura Bennett</h5>
+                    <p class="pr-role">Business plan</p>
+                    <p class="pr-role">Operations lead</p>
                 </article>
                 <article class="pr-quote">
-                    <img class="pr-face" src="{{ template_asset('img/loved/hattie.webp') }}" alt="Hattie Nelson" width="80" height="80">
-                    <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
-                    <h5 class="pr-who">Hattie Nelson</h5>
-                    <p class="pr-role">Example Inc.</p>
-                    <p class="pr-role">Game Designer</p>
+                    <img class="pr-face" src="{{ template_asset('img/loved/hattie.webp') }}" alt="Maya Fischer" width="80" height="80">
+                    <p class="pr-quote-t">Exactly the features we need at a price that makes sense for a small team. Upgrading was painless when we were ready.</p>
+                    <h5 class="pr-who">Maya Fischer</h5>
+                    <p class="pr-role">Business plan</p>
+                    <p class="pr-role">Product manager</p>
                 </article>
                 <article class="pr-quote">
-                    <img class="pr-face" src="{{ template_asset('img/loved/john.webp') }}" alt="John Doe" width="80" height="80">
-                    <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
-                    <h5 class="pr-who">John Doe</h5>
-                    <p class="pr-role">Example Inc.</p>
-                    <p class="pr-role">Social Media Ninja</p>
+                    <img class="pr-face" src="{{ template_asset('img/loved/john.webp') }}" alt="Simon Park" width="80" height="80">
+                    <p class="pr-quote-t">The free trial let us test everything properly before committing. Setup took an afternoon and support answered within minutes.</p>
+                    <h5 class="pr-who">Simon Park</h5>
+                    <p class="pr-role">Startup plan</p>
+                    <p class="pr-role">Founder</p>
                 </article>
                 <article class="pr-quote">
-                    <img class="pr-face" src="{{ template_asset('img/loved/mark.webp') }}" alt="Mark Brown" width="80" height="80">
-                    <p class="pr-quote-t">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
-                    <h5 class="pr-who">Mark Brown</h5>
-                    <p class="pr-role">Example Inc.</p>
-                    <p class="pr-role">Social Media Ninja</p>
+                    <img class="pr-face" src="{{ template_asset('img/loved/mark.webp') }}" alt="Peter Lang" width="80" height="80">
+                    <p class="pr-quote-t">Transparent plans, monthly billing and no lock-in. It is rare to find a tool this straightforward to buy and to use.</p>
+                    <h5 class="pr-who">Peter Lang</h5>
+                    <p class="pr-role">Custom plan</p>
+                    <p class="pr-role">Agency owner</p>
                 </article>
             </div>
         </div>
@@ -528,13 +528,13 @@
 
     <section class="pr-band" id="faq">
         <div class="pr-wrap">
-            <h3 class="pr-title">Friquently asked Questions</h3>
+            <h3 class="pr-title">Frequently asked questions</h3>
             <div class="pr-faq-list">
-                <div class="pr-q"><h5 class="pr-q-t">Question 1</h5><span class="pr-plus">+</span></div>
-                <div class="pr-q-body"><p class="pr-quote-t">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p></div>
-                <div class="pr-q"><h5 class="pr-q-t">Question 2</h5><span class="pr-plus">+</span></div>
-                <div class="pr-q"><h5 class="pr-q-t">Question 3</h5><span class="pr-plus">+</span></div>
-                <div class="pr-q"><h5 class="pr-q-t">Question 4</h5><span class="pr-plus">+</span></div>
+                <div class="pr-q"><h5 class="pr-q-t">Can I change my plan later?</h5><span class="pr-plus">+</span></div>
+                <div class="pr-q-body"><p class="pr-quote-t">Yes. You can upgrade or downgrade at any time from your account settings, and the change is applied to your next invoice automatically.</p></div>
+                <div class="pr-q"><h5 class="pr-q-t">Is there a free trial?</h5><span class="pr-plus">+</span></div>
+                <div class="pr-q"><h5 class="pr-q-t">What payment methods do you accept?</h5><span class="pr-plus">+</span></div>
+                <div class="pr-q"><h5 class="pr-q-t">Do you offer discounts for annual billing?</h5><span class="pr-plus">+</span></div>
             </div>
         </div>
     </section>
@@ -545,7 +545,7 @@
                 <div class="pr-analysis-row">
                     <div class="pr-analysis-copy">
                         <h3 class="pr-analysis-h">Get Free Marketing Analysis</h3>
-                        <p class="pr-analysis-p">Amet minim mallit non desnit Lorem Ipsum ast sit aliqua dolor do amet sit velit lorem ipsum velit</p>
+                        <p class="pr-analysis-p">Tell us about your business and we will send you a free review of your marketing with clear next steps.</p>
                     </div>
                     <a class="pr-wide" href="#analysis">Contact</a>
                 </div>
